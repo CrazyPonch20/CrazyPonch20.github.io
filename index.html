@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WebDev — Разработка современных сайтов под ключ</title>
+    <meta name="description" content="Разработка современных продающих сайтов и лендингов под ключ за 1–3 дня. Адаптивная верстка, высокая скорость загрузки и подключение заявок в Telegram.">
+    <meta name="theme-color" content="#09090b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind = {
+            config: {
+                theme: {
+                    extend: {
+                        colors: {
+                            dark: {
+                                950: "#09090b",
+                                900: "#101014",
+                                800: "#18181f",
+                                700: "#24242d"
+                            },
+                            neon: {
+                                green: "#a3ff4f",
+                                blue: "#5ee7ff",
+                                purple: "#a78bfa"
+                            }
+                        },
+                        fontFamily: {
+                            sans: ["Manrope", "sans-serif"],
+                            display: ["DM Sans", "sans-serif"]
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        :root {
+            --bg: #09090b;
+            --surface: #111116;
+            --surface-light: #191920;
+            --text: #f4f4f5;
+            --muted: #92929e;
+            --accent: #a3ff4f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Manrope", sans-serif;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
+            background-size: 55px 55px;
+            mask-image: linear-gradient(to bottom, black, transparent 85%);
+        }
+
+        ::selection {
+            color: #09090b;
+            background: var(--accent);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .container-custom {
+            width: min(1160px, calc(100% - 48px));
+            margin-inline: auto;
+        }
+
+        .gradient-text {
+            color: transparent;
+            background: linear-gradient(100deg, #a3ff4f 0%, #d7ff9f 45%, #5ee7ff 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+
+        .gradient-border {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .gradient-border::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            padding: 1px;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(163,255,79,.45), rgba(94,231,255,.12), rgba(167,139,250,.35));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+        }
+
+        .glow {
+            box-shadow: 0 0 35px rgba(163,255,79,.13);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 25px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 14px;
+            font-weight: 800;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #b7ff78;
+            box-shadow: 0 10px 35px rgba(163,255,79,.22);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 20px;
+            border: 1px solid rgba(255,255,255,.12);
+            border-radius: 11px;
+            color: #f4f4f5;
+            font-size: 13px;
+            font-weight: 700;
+            background: rgba(255,255,255,.035);
+            transition: .25s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(163,255,79,.5);
+            background: rgba(163,255,79,.07);
+            color: var(--accent);
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--accent);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+        }
+
+        .section-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(163,255,79,.8);
+        }
+
+        .section-title {
+            margin-top: 17px;
+            font-size: clamp(32px, 5vw, 48px);
+            line-height: 1.12;
+            font-weight: 800;
+            letter-spacing: -.045em;
+        }
+
+        .section-description {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(9,9,11,.78);
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .logo-mark {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 19px;
+            font-weight: 900;
+            box-shadow: 0 0 25px rgba(163,255,79,.17);
+        }
+
+        .nav-link {
+            color: #a1a1aa;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color .2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent);
+        }
+
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: 760px;
+            align-items: center;
+            padding-top: 135px;
+            padding-bottom: 100px;
+            overflow: hidden;
+        }
+
+        .hero-orb {
+            position: absolute;
+            z-index: -1;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(163,255,79,.10), transparent 68%);
+            filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .hero-orb.one {
+            top: 10%;
+            right: -180px;
+        }
+
+        .hero-orb.two {
+            bottom: -240px;
+            left: -250px;
+            background: radial-gradient(circle, rgba(94,231,255,.07), transparent 68%);
+        }
+
+        .hero-title {
+            max-width: 760px;
+            font-size: clamp(39px, 6vw, 69px);
+            line-height: 1.08;
+            font-weight: 800;
+            letter-spacing: -.055em;
+        }
+
+        .hero-subtitle {
+            max-width: 580px;
+            margin-top: 25px;
+            color: #a1a1aa;
+            font-size: clamp(15px, 1.6vw, 17px);
+            line-height: 1.85;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 13px;
+            border: 1px solid rgba(163,255,79,.18);
+            border-radius: 100px;
+            background: rgba(163,255,79,.055);
+            color: #c8ff9f;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+
+        .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .35; }
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            max-width: 440px;
+            margin-inline: auto;
+            padding: 19px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 23px;
+            background: linear-gradient(145deg, rgba(29,29,37,.9), rgba(14,14,18,.95));
+            box-shadow: 0 35px 100px rgba(0,0,0,.4);
+            transform: rotate(2deg);
+        }
+
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .browser-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #555560;
+        }
+
+        .browser-address {
+            width: 55%;
+            margin-left: 12px;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.045);
+            color: #70707c;
+            font-size: 8px;
+            text-align: center;
+        }
+
+        .mockup-content {
+            padding: 30px 12px 12px;
+        }
+
+        .mockup-line {
+            height: 8px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.11);
+        }
+
+        .mockup-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 9px 15px;
+            border-radius: 6px;
+            background: var(--accent);
+            color: #10120c;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .mockup-card {
+            padding: 13px;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            background: rgba(255,255,255,.035);
+        }
+
+        .float-card {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            background: rgba(24,24,31,.94);
+            box-shadow: 0 15px 40px rgba(0,0,0,.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .float-icon {
+            display: grid;
+            width: 32px;
+            height: 32px;
+            place-items: center;
+            border-radius: 9px;
+            background: rgba(163,255,79,.12);
+            color: var(--accent);
+        }
+
+        .float-card.one {
+            top: 22%;
+            left: -38px;
+        }
+
+        .float-card.two {
+            right: -28px;
+            bottom: 14%;
+        }
+
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.085);
+            border-radius: 18px;
+            background: #111116;
+            transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: rgba(163,255,79,.28);
+            box-shadow: 0 25px 60px rgba(0,0,0,.23);
+        }
+
+        .project-preview {
+            position: relative;
+            display: flex;
+            min-height: 220px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .preview-volt {
+            background:
+                radial-gradient(circle at 50% 30%, rgba(251,191,36,.17), transparent 42%),
+                linear-gradient(135deg, #1d1b18, #090909);
+        }
+
+        .preview-construction {
+            background:
+                radial-gradient(circle at 75% 30%, rgba(96,165,250,.20), transparent 42%),
+                linear-gradient(135deg, #111e30, #090d15);
+        }
+
+        .preview-beauty {
+            background:
+                radial-gradient(circle at 50% 40%, rgba(244,114,182,.18), transparent 48%),
+                linear-gradient(135deg, #271724, #110d16);
+        }
+
+        .preview-window {
+            width: 82%;
+            max-width: 300px;
+            padding: 11px;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 10px;
+            background: rgba(10,10,12,.82);
+            box-shadow: 0 20px 45px rgba(0,0,0,.28);
+            transform: rotate(-2deg);
+            transition: transform .4s ease;
+        }
+
+        .project-card:hover .preview-window {
+            transform: rotate(0deg) scale(1.025);
+        }
+
+        .preview-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .preview-mini-dot {
+            width: 5px;
+            height: 5px;
+            margin-right: 3px;
+            display: inline-block;
+            border-radius: 50%;
+            background: rgba(255,255,255,.35);
+        }
+
+        .preview-heading {
+            margin-top: 16px;
+            font-size: 16px;
+            font-weight: 900;
+            line-height: 1.15;
+        }
+
+        .preview-line {
+            height: 4px;
+            margin-top: 7px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.16);
+        }
+
+        .preview-cta {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 6px;
+            font-weight: 900;
+        }
+
+        .project-content {
+            padding: 23px;
+        }
+
+        .project-tag {
+            display: inline-flex;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.055);
+            color: #b4b4bf;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .project-title {
+            margin-top: 15px;
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -.025em;
+        }
+
+        .project-description {
+            min-height: 66px;
+            margin-top: 9px;
+            color: #92929e;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .service-card {
+            height: 100%;
+            padding: 27px;
+            border: 1px solid rgba(255,255,255,.085);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #15151b, #101014);
+            transition: .3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(163,255,79,.3);
+            background: linear-gradient(145deg, #191c18, #111116);
+        }
+
+        .service-icon {
+            display: grid;
+            width: 47px;
+            height: 47px;
+            place-items: center;
+            border: 1px solid rgba(163,255,79,.17);
+            border-radius: 13px;
+            background: rgba(163,255,79,.07);
+            color: var(--accent);
+        }
+
+        .service-price {
+            margin-top: 24px;
+            color: var(--accent);
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .contact-panel {
+            position: relative;
+            overflow: hidden;
+            padding: 65px 40px;
+            border: 1px solid rgba(163,255,79,.2);
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 80% 10%, rgba(163,255,79,.12), transparent 35%),
+                linear-gradient(130deg, #171c14, #111116 65%);
+        }
+
+        .contact-panel::after {
+            content: "";
+            position: absolute;
+            top: -150px;
+            right: -120px;
+            width: 360px;
+            height: 360px;
+            border: 1px solid rgba(163,255,79,.1);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(163,255,79,.025), 0 0 0 70px rgba(163,255,79,.02);
+            pointer-events: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .65s ease, transform .65s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                min-height: auto;
+                padding-top: 150px;
+                padding-bottom: 90px;
+            }
+
+            .hero-visual {
+                max-width: 390px;
+                margin-top: 55px;
+            }
+
+            .float-card.one {
+                left: -15px;
+            }
+
+            .float-card.two {
+                right: -12px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container-custom {
+                width: min(100% - 32px, 1160px);
+            }
+
+            .hero {
+                padding-top: 125px;
+                padding-bottom: 65px;
+            }
+
+            .hero-title {
+                font-size: clamp(37px, 10vw, 52px);
+            }
+
+            .hero-subtitle {
+                margin-top: 19px;
+                font-size: 14px;
+            }
+
+            .hero-visual {
+                max-width: 330px;
+                padding: 14px;
+                margin-top: 45px;
+            }
+
+            .float-card {
+                padding: 9px 11px;
+            }
+
+            .float-card.one {
+                left: -10px;
+            }
+
+            .float-card.two {
+                right: -10px;
+            }
+
+            .float-icon {
+                width: 27px;
+                height: 27px;
+            }
+
+            .section-title {
+                font-size: 34px;
+            }
+
+            .project-preview {
+                min-height: 190px;
+            }
+
+            .project-content {
+                padding: 20px;
+            }
+
+            .project-description {
+                min-height: auto;
+            }
+
+            .service-card {
+                padding: 23px;
+            }
+
+            .contact-panel {
+                padding: 42px 23px;
+                border-radius: 18px;
+            }
+
+            .contact-panel::after {
+                right: -230px;
+            }
+
+            .contact-panel .btn-primary {
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                padding: 15px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ШАПКА -->
+    <header class="header">
+        <div class="container-custom">
+            <div class="flex h-[76px] items-center justify-between">
+
+                <a href="#home" class="flex items-center gap-3" aria-label="На главную">
+                    <div class="logo-mark">W.</div>
+                    <div>
+                        <div class="text-[15px] font-extrabold tracking-tight text-white">WEB<span class="text-[#a3ff4f]">DEV</span></div>
+                        <div class="text-[9px] font-semibold tracking-[.15em] text-zinc-500">DIGITAL STUDIO</div>
+                    </div>
+                </a>
+
+                <nav class="hidden items-center gap-9 md:flex" aria-label="Основная навигация">
+                    <a href="#home" class="nav-link">Главная</a>
+                    <a href="#projects" class="nav-link">Мои работы</a>
+                    <a href="#services" class="nav-link">Услуги и цены</a>
+                    <a href="#contacts" class="nav-link">Контакты</a>
+                </nav>
+
+                <a href="https://t.me/o10v0"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hidden rounded-[9px] border border-[#a3ff4f]/30 bg-[#a3ff4f]/10 px-4 py-2.5 text-xs font-bold text-[#a3ff4f] transition hover:bg-[#a3ff4f] hover:text-black sm:inline-flex">
+                    Обсудить проект
+                </a>
+
+                <button
+                    id="mobileMenuButton"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white md:hidden"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
+                    <svg id="menuOpenIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg id="menuCloseIcon" class="hidden" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <path d="m18 6-12 12M6 6l12 12"></path>
+                    </svg>
+                </button>
+
+            </div>
+
+            <nav id="mobileMenu" class="mobile-menu flex-col gap-1 border-t border-white/10 py-4 md:hidden" aria-label="Мобильная навигация">
+                <a href="#home" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Главная</a>
+                <a href="#projects" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Мои работы</a>
+                <a href="#services" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Услуги и цены</a>
+                <a href="#contacts" class="rounded-lg px-3 py-3 text-sm text-zinc-300 transition hover:bg-white/5 hover:text-[#a3ff4f]">Контакты</a>
+                <a href="https://t.me/твой_ник" target="_blank" rel="noopener noreferrer" class="mt-2 rounded-lg bg-[#a3ff4f] px-3 py-3 text-center text-sm font-bold text-black">Написать в Telegram</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- ГЛАВНЫЙ ЭКРАН -->
+        <section id="home" class="hero">
+            <div class="hero-orb one"></div>
+            <div class="hero-orb two"></div>
+
+            <div class="container-custom">
+                <div class="grid items-center gap-12 lg:grid-cols-[1.15fr_.85fr]">
+
+                    <div class="reveal">
+                        <div class="hero-badge mb-7">
+                            <span class="pulse-dot"></span>
+                            ПРИНИМАЮ НОВЫЕ ПРОЕКТЫ
+                        </div>
+
+                        <h1 class="hero-title">
+                            Разработка современных продающих сайтов и лендингов
+                            <span class="gradient-text">под ключ за 1–3 дня</span>
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Адаптив под любые устройства, высокая скорость загрузки,
+                            подключение заявок в Telegram. Создаю сайты, которые
+                            помогают вашему бизнесу привлекать клиентов.
+                        </p>
+
+                        <div class="mt-9 flex flex-wrap items-center gap-4">
+                            <a href="https://t.me/твой_ник"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-primary glow">
+                                Заказать сайт
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+
+                            <a href="#projects" class="btn-secondary">
+                                Смотреть работы
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 10l5 5 5-5"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="mt-12 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/10 pt-7">
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">1–3 <span class="text-[#a3ff4f]">дня</span></div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Срок разработки</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">100<span class="text-[#a3ff4f]">%</span></div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Адаптация под мобильные</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-extrabold text-white">24/7</div>
+                                <div class="mt-1 text-[11px] text-zinc-500">Сайт работает онлайн</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- ДЕКОРАТИВНОЕ ПРЕВЬЮ САЙТА -->
+                    <div class="reveal">
+                        <div class="relative mx-auto max-w-[440px]">
+
+                            <div class="hero-visual">
+                                <div class="browser-bar">
+                                    <span class="browser-dot" style="background:#ff6b6b"></span>
+                                    <span class="browser-dot" style="background:#ffd166"></span>
+                                    <span class="browser-dot" style="background:#a3ff4f"></span>
+                                    <div class="browser-address">your-awesome-site.ru</div>
+                                </div>
+
+                                <div class="mockup-content">
+                                    <div class="flex items-center justify-between">
+                                        <div class="text-[10px] font-extrabold tracking-widest text-[#a3ff4f]">YOUR BRAND</div>
+                                        <div class="flex gap-3 text-[7px] text-zinc-500">
+                                            <span>О НАС</span>
+                                            <span>УСЛУГИ</span>
+                                            <span>КОНТАКТЫ</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-12 max-w-[250px]">
+                                        <div class="text-[9px] font-bold uppercase tracking-[.2em] text-[#a3ff4f]">Digital experience</div>
+                                        <div class="mt-3 text-[30px] font-extrabold leading-[1.08] tracking-tight text-white">
+                                            ТВОЙ<br>
+                                            <span class="text-[#a3ff4f]">НОВЫЙ</span><br>
+                                            УРОВЕНЬ
+                                        </div>
+                                        <div class="mt-4 max-w-[180px] text-[8px] leading-relaxed text-zinc-500">
+                                            Современный дизайн, продуманная структура и результат.
+                                        </div>
+                                        <div class="mockup-button">ОСТАВИТЬ ЗАЯВКУ →</div>
+                                    </div>
+
+                                    <div class="mt-10 grid grid-cols-3 gap-2">
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-[#a3ff4f]/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-sky-400/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                        <div class="mockup-card">
+                                            <div class="h-5 w-5 rounded-md bg-purple-400/20"></div>
+                                            <div class="mt-3 mockup-line w-full"></div>
+                                            <div class="mt-2 mockup-line w-2/3"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="float-card one">
+                                <div class="float-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m5 12 4 4L19 6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-extrabold text-white">Готовый сайт</div>
+                                    <div class="text-[9px] text-zinc-500">Всего за 1–3 дня</div>
+                                </div>
+                            </div>
+
+                            <div class="float-card two">
+                                <div class="float-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                                        <path d="M8 3v18M16 3v18"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-[10px] font-extrabold text-white">Адаптивный дизайн</div>
+                                    <div class="text-[9px] text-zinc-500">Телефон и компьютер</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- МОИ РАБОТЫ -->
+        <section id="projects" class="py-24">
+            <div class="container-custom">
+
+                <div class="reveal mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+                    <div>
+                        <div class="section-label">ПОРТФОЛИО</div>
+                        <h2 class="section-title">Мои <span class="gradient-text">работы</span></h2>
+                        <p class="section-description max-w-xl">
+                            Каждый проект создается с учетом особенностей бизнеса,
+                            его аудитории и задач. Вот несколько примеров моих работ.
+                        </p>
+                    </div>
+
+                    <div class="hidden items-center gap-2 text-xs font-semibold text-zinc-500 md:flex">
+                        <span class="h-2 w-2 rounded-full bg-[#a3ff4f]"></span>
+                        3 проекта в портфолио
+                    </div>
+                </div>
+
+
+                <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- ПРОЕКТ 1 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-volt">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-amber-300">
+                                DETAILING STUDIO
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-widest text-amber-400">VOLT 23</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="preview-heading text-white">
+                                    ИДЕАЛЬНЫЙ<br>
+                                    ВНЕШНИЙ ВИД
+                                </div>
+                                <div class="preview-line w-4/5"></div>
+                                <div class="preview-line w-2/3"></div>
+                                <div class="preview-cta bg-amber-400 text-black">ЗАПИСАТЬСЯ</div>
+                                <div class="mt-5 grid grid-cols-3 gap-2">
+                                    <div class="h-10 rounded bg-amber-400/10"></div>
+                                    <div class="h-10 rounded bg-white/5"></div>
+                                    <div class="h-10 rounded bg-amber-400/10"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Автомобильный бизнес</div>
+                            <h3 class="project-title">Студия детейлинга VOLT 23</h3>
+                            <p class="project-description">
+                                Темный премиальный лендинг с прайс-листом,
+                                акциями и формой записи.
+                            </p>
+
+                            <a href="https://crazyponch20.github.io/volt23-detailing/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn-secondary mt-6 w-full">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <!-- ПРОЕКТ 2 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-construction">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-sky-300">
+                                CONSTRUCTION
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-widest text-sky-400">ЮГСТРОЙРЕМОНТ</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="preview-heading text-white">
+                                    РЕМОНТ<br>
+                                    ПОД КЛЮЧ
+                                </div>
+                                <div class="preview-line w-4/5"></div>
+                                <div class="preview-line w-3/5"></div>
+                                <div class="preview-cta bg-sky-400 text-black">РАССЧИТАТЬ СТОИМОСТЬ</div>
+                                <div class="mt-5 grid grid-cols-2 gap-2">
+                                    <div class="h-10 rounded bg-sky-400/10"></div>
+                                    <div class="h-10 rounded bg-white/5"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Строительство и ремонт</div>
+                            <h3 class="project-title">Ремонт квартир ЮгСтройРемонт</h3>
+                            <p class="project-description">
+                                Сайт строительной компании с калькулятором
+                                стоимости ремонта и заявками.
+                            </p>
+
+                            <a href="#"
+                               class="btn-secondary mt-6 w-full"
+                               aria-label="Сайт ЮгСтройРемонт пока недоступен">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+
+                    <!-- ПРОЕКТ 3 -->
+                    <article class="project-card reveal">
+                        <div class="project-preview preview-beauty">
+                            <div class="absolute left-5 top-5 rounded-md border border-white/10 bg-black/30 px-3 py-1.5 text-[9px] font-bold tracking-widest text-pink-300">
+                                BEAUTY STUDIO
+                            </div>
+
+                            <div class="preview-window">
+                                <div class="preview-top">
+                                    <div class="text-[8px] font-extrabold tracking-[.2em] text-pink-300">LUNA BEAUTY</div>
+                                    <div>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                        <span class="preview-mini-dot"></span>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 text-center">
+                                    <div class="text-[25px] font-light italic tracking-widest text-pink-200">LUNA</div>
+                                    <div class="mt-1 text-[6px] tracking-[.35em] text-zinc-400">BEAUTY STUDIO</div>
+                                    <div class="mx-auto mt-4 h-px w-12 bg-pink-300/70"></div>
+                                </div>
+
+                                <div class="preview-heading mt-4 text-center text-[12px] font-medium text-white">
+                                    ВРЕМЯ ДЛЯ ТЕБЯ
+                                </div>
+                                <div class="preview-line mx-auto w-3/4"></div>
+                                <div class="preview-cta bg-pink-300 text-black">ЗАПИСАТЬСЯ ОНЛАЙН</div>
+                                <div class="mt-4 grid grid-cols-3 gap-2">
+                                    <div class="h-9 rounded bg-pink-300/10"></div>
+                                    <div class="h-9 rounded bg-pink-300/20"></div>
+                                    <div class="h-9 rounded bg-pink-300/10"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-content">
+                            <div class="project-tag">Красота и уход</div>
+                            <h3 class="project-title">Студия красоты LUNA Beauty</h3>
+                            <p class="project-description">
+                                Имиджевый сайт бьюти-студии с интерактивным
+                                прайсом и онлайн-записью.
+                            </p>
+
+                            <a href="#"
+                               class="btn-secondary mt-6 w-full"
+                               aria-label="Сайт LUNA Beauty пока недоступен">
+                                Открыть живой сайт
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M7 17 17 7M7 7h10v10"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- УСЛУГИ И ЦЕНЫ -->
+        <section id="services" class="border-y border-white/[.055] bg-[#0d0d11] py-24">
+            <div class="container-custom">
+
+                <div class="reveal mb-12 text-center">
+                    <div class="section-label">ЧТО Я ПРЕДЛАГАЮ</div>
+                    <h2 class="section-title">Услуги и <span class="gradient-text">цены</span></h2>
+                    <p class="section-description mx-auto max-w-xl">
+                        Прозрачная стоимость без скрытых платежей.
+                        Подберем подходящий вариант под ваши задачи и бюджет.
+                    </p>
+                </div>
+
+                <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- УСЛУГА 1 -->
+                    <div class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                                <path d="M3 9h18M8 4v5"></path>
+                                <path d="m8 14 2 2 5-5"></path>
+                            </svg>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Лендинг под ключ</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Одностраничный продающий сайт для услуги,
+                            продукта или рекламной кампании.
+                        </p>
+
+                        <div class="service-price">от 3 000 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Современный дизайн
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Адаптация под смартфоны
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Подключение заявок
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-secondary mt-7 w-full">
+                            Заказать услугу
+                        </a>
+                    </div>
+
+
+                    <!-- УСЛУГА 2 -->
+                    <div class="service-card gradient-border reveal">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="service-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                                    <path d="M8 7h8M8 11h8M8 15h4"></path>
+                                </svg>
+                            </div>
+
+                            <span class="rounded-full border border-[#a3ff4f]/20 bg-[#a3ff4f]/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-wider text-[#a3ff4f]">
+                                Популярное
+                            </span>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Сайт-визитка</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Компактный сайт для презентации компании,
+                            специалиста или личного бренда.
+                        </p>
+
+                        <div class="service-price">от 4 500 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Презентация услуг и компании
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Блок контактов и соцсетей
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Удобная мобильная версия
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-primary mt-7 w-full">
+                            Заказать услугу
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                    </div>
+
+
+                    <!-- УСЛУГА 3 -->
+                    <div class="service-card reveal">
+                        <div class="service-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 20h9"></path>
+                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                            </svg>
+                        </div>
+
+                        <h3 class="mt-7 text-xl font-extrabold">Доработка / копирование сайта</h3>
+                        <p class="mt-3 min-h-[72px] text-sm leading-7 text-zinc-500">
+                            Изменение существующего сайта, обновление
+                            дизайна или создание похожей структуры.
+                        </p>
+
+                        <div class="service-price">от 1 500 ₽</div>
+
+                        <div class="mt-5 border-t border-white/10 pt-5">
+                            <div class="mb-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500">В стоимость входит</div>
+                            <div class="space-y-3 text-xs text-zinc-300">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Исправление ошибок
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Изменение блоков и элементов
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#a3ff4f]">✓</span> Адаптация и улучшения
+                                </div>
+                            </div>
+                        </div>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-secondary mt-7 w-full">
+                            Заказать услугу
+                        </a>
+                    </div>
+
+                </div>
+
+                <p class="reveal mt-7 text-center text-[11px] leading-6 text-zinc-600">
+                    Итоговая стоимость зависит от сложности проекта и объема работ.
+                    Точная цена согласовывается до начала разработки.
+                </p>
+
+            </div>
+        </section>
+
+
+        <!-- КОНТАКТЫ -->
+        <section id="contacts" class="py-24">
+            <div class="container-custom">
+
+                <div class="contact-panel reveal text-center">
+                    <div class="relative z-10 mx-auto max-w-2xl">
+
+                        <div class="section-label">ДАВАЙТЕ СОЗДАДИМ ЧТО-ТО КРУТОЕ</div>
+
+                        <h2 class="mt-6 text-4xl font-extrabold leading-tight tracking-[-.045em] sm:text-5xl">
+                            Есть идея для сайта?
+                            <span class="gradient-text">Реализуем её!</span>
+                        </h2>
+
+                        <p class="mx-auto mt-6 max-w-lg text-sm leading-8 text-zinc-400">
+                            Напишите мне в Telegram. Обсудим вашу задачу,
+                            подберем подходящее решение и рассчитаем стоимость.
+                        </p>
+
+                        <a href="https://t.me/твой_ник"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="btn-primary mt-9">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21.8 4.2 18.7 19c-.23 1.04-.84 1.3-1.7.81l-4.7-3.46-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.78 8.7-7.86c.38-.34-.08-.53-.59-.19L6.8 13.02l-4.6-1.44c-1-.31-1.02-1 .21-1.49L20.4 3.16c.84-.3 1.57.2 1.4 1.04Z"/>
+                            </svg>
+                            Написать в Telegram
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12h14M12 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+
+                        <div class="mt-7 text-[11px] text-zinc-600">
+                            Отвечаю лично и обсуждаю каждый проект индивидуально
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ПОДВАЛ -->
+    <footer class="border-t border-white/[.07] py-8">
+        <div class="container-custom flex flex-col items-center justify-between gap-5 sm:flex-row">
+
+            <a href="#home" class="flex items-center gap-3">
+                <div class="logo-mark !h-8 !w-8 !rounded-lg !text-sm">W.</div>
+                <div class="text-sm font-extrabold text-white">
+                    WEB<span class="text-[#a3ff4f]">DEV</span>
+                </div>
+            </a>
+
+            <div class="text-center text-[11px] text-zinc-600">
+                © <span id="currentYear"></span> WEBDEV. Все права защищены.
+            </div>
+
+            <a href="https://t.me/твой_ник"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="text-xs font-semibold text-zinc-400 transition hover:text-[#a3ff4f]">
+                Telegram ↗
+            </a>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Актуальный год в подвале
+            const currentYear = document.getElementById("currentYear");
+
+            if (currentYear) {
+                currentYear.textContent = new Date().getFullYear();
+            }
+
+
+            // Мобильное меню
+            const menuButton = document.getElementById("mobileMenuButton");
+            const mobileMenu = document.getElementById("mobileMenu");
+            const openIcon = document.getElementById("menuOpenIcon");
+            const closeIcon = document.getElementById("menuCloseIcon");
+
+            function setMobileMenuState(isOpen) {
+                if (!menuButton || !mobileMenu || !openIcon || !closeIcon) {
+                    return;
+                }
+
+                mobileMenu.classList.toggle("open", isOpen);
+                openIcon.classList.toggle("hidden", isOpen);
+                closeIcon.classList.toggle("hidden", !isOpen);
+
+                menuButton.setAttribute("aria-expanded", String(isOpen));
+                menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Закрыть меню" : "Открыть меню"
+                );
+            }
+
+            if (menuButton) {
+                menuButton.addEventListener("click", function () {
+                    const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+                    setMobileMenuState(!isOpen);
+                });
+            }
+
+            if (mobileMenu) {
+                const mobileLinks = mobileMenu.querySelectorAll("a");
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        setMobileMenuState(false);
+                    });
+                });
+            }
+
+            // Закрытие меню при нажатии Escape
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    setMobileMenuState(false);
+                }
+            });
+
+            // Закрытие меню при переходе на десктопную ширину
+            window.addEventListener("resize", function () {
+                if (window.innerWidth >= 768) {
+                    setMobileMenuState(false);
+                }
+            });
+
+
+            // Плавное появление элементов при прокрутке
+            const revealElements = document.querySelectorAll(".reveal");
+
+            if ("IntersectionObserver" in window) {
+                const revealObserver = new IntersectionObserver(
+                    function (entries, observer) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("visible");
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    {
+                        threshold: 0.12,
+                        rootMargin: "0px 0px -35px 0px"
+                    }
+                );
+
+                revealElements.forEach(function (element) {
+                    revealObserver.observe(element);
+                });
+            } else {
+                revealElements.forEach(function (element) {
+                    element.classList.add("visible");
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
